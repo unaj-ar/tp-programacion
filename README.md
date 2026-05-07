@@ -34,14 +34,12 @@ Sistema de análisis académico orientado a objetos que procesa calificaciones d
 - **Clase `AcademicHistory`**: Historial académico por materia y año
 
 ### 3. Análisis Académico
-- **Promedio individual**: Por students en todas las asignaturas
+- **Promedio individual**: Por estudiantes en todas las asignaturas
 - **Estado académico**: Según umbral de aprobación (≥ 6)
 - **Estadísticas generales**:
 
 ### 4. Presentación de Resultados
 - Reportes individuales detallados por estudiantes
-
-![img.png](img.png)
 
 ## 👥 Autores
 - Vazquez, Alejandro D.

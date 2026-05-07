@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-from Subject import get_subject_name
+from Subject import get_subject_name, get_subjects_data
 
 
 def promedio_por_asignatura(df, subjects):
@@ -37,14 +37,7 @@ def materia_mejor_y_peor(averages_dict):
 
 def generate_average_graph(averages_dict, archivo_salida='reporte_averages.png'):
 
-    nombres_subjects = {
-        'programacion': 'Programación',
-        'bases_de_datos': 'Bases de Datos',
-        'analisis_estadistico': 'Análisis\nEstadístico',
-        'arquitecturas_en_la_nube': 'Arquitecturas\nen la Nube',
-        'aprendizaje_automatico': 'Aprendizaje\nAutomático',
-        'captura_de_informacion': 'Captura de\nInformación'
-    }
+    nombres_subjects = get_subjects_data()
     
     # Preparar datos para el gráfico
     subjects = list(averages_dict.keys())
@@ -102,7 +95,7 @@ def imprimir_estadisticas_generales(average_dict, average_approved, students):
     print("-" * 70)
     for subject_name, average in average_dict.items():
         name_show = name_subjects.get(subject_name, subject_name)
-        status = "Aprobada" if average >= 6 else "✗ Reprobada"
+        status = "Aprobada" if average >= 6 else "Reprobada"
         print(f"  {name_show:35s}: {average:5.2f}  [{status}]")
     
     print("\n" + "-" * 70)

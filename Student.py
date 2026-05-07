@@ -1,5 +1,7 @@
+from Subject import get_subjects_data
 
-class Student:    
+
+class Student:
     def __init__(self, name, surname, grades=None):
         self.__name = name
         self.__surname = surname
@@ -30,7 +32,7 @@ class Student:
     
     def get_status(self, umbral=6):
         average = self.calc_average()
-        return "Aprobado" if average >= umbral else "Reprobado"
+        return "Aprobado " if average >= umbral else "Reprobado"
     
     def status_by_subject(self, umbral=6):
         return {materia: nota >= umbral for materia, nota in self.__grades.items()}
@@ -40,22 +42,15 @@ class Student:
         status = self.get_status()
         
         result = f"\n{'='*60}\n"
-        result += f"students: {self.__name} {self.__surname}\n"
+        result += f"Estudiante: {self.__name} {self.__surname}\n"
         result += f"{'-'*60}\n"
         result += "Calificaciones por materia:\n"
         
-        nombres_materias = {
-            'programacion': 'Programación',
-            'bases_de_datos': 'Bases de Datos',
-            'analisis_estadistico': 'Análisis Estadístico',
-            'arquitecturas_en_la_nube': 'Arquitecturas en la Nube',
-            'aprendizaje_automatico': 'Aprendizaje Automático',
-            'captura_de_informacion': 'Captura de Información'
-        }
+        nombres_materias = get_subjects_data()
         
         for materia, nota in self.__grades.items():
             nombre_legible = nombres_materias.get(materia, materia)
-            estado_materia = "✓" if nota >= 6 else "✗"
+            estado_materia = "Aprobado " if nota >= 6 else "Reprobado"
             result += f"  {estado_materia} {nombre_legible:30s}: {nota:2d}\n"
         
         result += f"{'-'*60}\n"

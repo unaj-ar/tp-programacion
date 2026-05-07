@@ -11,12 +11,7 @@ class Subject:
     def code(self):
         return self.__code
 
-def get_subject():
-    return ['programacion', 'bases_de_datos', 'analisis_estadistico',
-            'arquitecturas_en_la_nube', 'aprendizaje_automatico', 'captura_de_informacion']
-
-
-def get_subject_name():
+def get_subjects_data():
     return {
         'programacion': 'Programación',
         'bases_de_datos': 'Bases de Datos',
@@ -25,3 +20,11 @@ def get_subject_name():
         'aprendizaje_automatico': 'Aprendizaje Automático',
         'captura_de_informacion': 'Captura de Información'
     }
+
+def get_subject():
+    # Extraemos las llaves del diccionario de datos
+    return list(get_subjects_data().keys())
+
+def get_subject_name():
+    # Retornamos el diccionario completo
+    return get_subjects_data()
